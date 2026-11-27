@@ -1,0 +1,1034 @@
+{
+  "project": {
+    "name": "ADAPT-Wild",
+    "dataset": "Caltech Camera Traps (CCT)",
+    "status": "CCT EXPERIMENT COMPLETE",
+    "generated_at": "2026-09-29T13:49:16.784412",
+    "seed": 20260928
+  },
+  "kpis": {
+    "test_samples": 1730,
+    "unique_test_sequences": 1523,
+    "baseline_accuracy": 0.9416184971098266,
+    "baseline_macro_f1": 0.7227606803013977,
+    "temporal_accuracy": 0.9474720945502298,
+    "temporal_improvement": 0.005853597440403258,
+    "num_species": 11,
+    "vlm_status": "BLOCKED BY FREE TIER API QUOTA",
+    "temporal_weighted_accuracy": 0.9474720945502298
+  },
+  "baseline": {
+    "experiment": "CCT_baseline_resnet50",
+    "dataset": "Caltech Camera Traps",
+    "split": "test",
+    "num_test_samples": 1730,
+    "num_classes": 11,
+    "accuracy": 0.9416184971098266,
+    "macro_precision": 0.7725404491622844,
+    "macro_recall": 0.7044738959043305,
+    "macro_f1": 0.7227606803013977,
+    "weighted_precision": 0.9394863904381082,
+    "weighted_recall": 0.9416184971098266,
+    "weighted_f1": 0.9399417650281991,
+    "inference_time_sec": 462.1962368488312,
+    "average_inference_time_sec": 0.267165454825914,
+    "seed": 20260928,
+    "best_validation_accuracy": 0.9342247921937116,
+    "model_checkpoint": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/species_classifier/checkpoints/CCT_baseline_resnet50_best.pth"
+  },
+  "temporal": {
+    "experiment": "CCT_temporal_aggregation",
+    "dataset": "Caltech Camera Traps",
+    "split": "test",
+    "frame_samples": 1730,
+    "unique_sequences": 1523,
+    "frame_accuracy": 0.9416184971098266,
+    "majority_vote_accuracy": 0.9474720945502298,
+    "confidence_weighted_accuracy": 0.9474720945502298,
+    "majority_improvement_over_frame": 0.005853597440403258,
+    "weighted_improvement_over_frame": 0.005853597440403258,
+    "sequence_length_distribution": {
+      "1": 1330,
+      "2": 179,
+      "3": 14
+    },
+    "ambiguous_sequences": 0,
+    "method_notes": [
+      "Majority voting over frame-level predicted species.",
+      "Confidence-weighted voting sums frame confidence by predicted species.",
+      "Full class probability vectors were not available in the saved prediction CSV.",
+      "Therefore probability-vector temporal aggregation was not performed."
+    ],
+    "test_set_used": true,
+    "seed": 20260928
+  },
+  "ablation": [
+    {
+      "experiment": "Baseline ResNet-50",
+      "dataset": "CCT",
+      "split": "test",
+      "method": "Frame-level local classification",
+      "accuracy": 0.9416184971098266,
+      "macro_f1": 0.7227606803013977,
+      "coverage": 1.0,
+      "improvement_over_baseline": 0.0,
+      "status": "completed",
+      "improvement_reference": null
+    },
+    {
+      "experiment": "Adaptive routing @ 0.70",
+      "dataset": "CCT",
+      "split": "validation",
+      "method": "High-confidence local prediction",
+      "accuracy": 0.9738406658739596,
+      "macro_f1": NaN,
+      "coverage": NaN,
+      "improvement_over_baseline": 0.0322221687641329,
+      "status": "completed",
+      "improvement_reference": "validation vs test baseline; descriptive only"
+    },
+    {
+      "experiment": "Adaptive routing @ 0.75",
+      "dataset": "CCT",
+      "split": "validation",
+      "method": "High-confidence local prediction",
+      "accuracy": 0.979091274628066,
+      "macro_f1": NaN,
+      "coverage": NaN,
+      "improvement_over_baseline": 0.0374727775182394,
+      "status": "completed",
+      "improvement_reference": "validation vs test baseline; descriptive only"
+    },
+    {
+      "experiment": "Adaptive routing @ 0.80",
+      "dataset": "CCT",
+      "split": "validation",
+      "method": "High-confidence local prediction",
+      "accuracy": 0.9822093504344228,
+      "macro_f1": NaN,
+      "coverage": NaN,
+      "improvement_over_baseline": 0.0405908533245962,
+      "status": "completed",
+      "improvement_reference": "validation vs test baseline; descriptive only"
+    },
+    {
+      "experiment": "Adaptive routing @ 0.85",
+      "dataset": "CCT",
+      "split": "validation",
+      "method": "High-confidence local prediction",
+      "accuracy": 0.9890302764370338,
+      "macro_f1": NaN,
+      "coverage": NaN,
+      "improvement_over_baseline": 0.0474117793272071,
+      "status": "completed",
+      "improvement_reference": "validation vs test baseline; descriptive only"
+    },
+    {
+      "experiment": "Adaptive routing @ 0.90",
+      "dataset": "CCT",
+      "split": "validation",
+      "method": "High-confidence local prediction",
+      "accuracy": 0.9923273657289002,
+      "macro_f1": NaN,
+      "coverage": NaN,
+      "improvement_over_baseline": 0.0507088686190736,
+      "status": "completed",
+      "improvement_reference": "validation vs test baseline; descriptive only"
+    },
+    {
+      "experiment": "Adaptive routing @ 0.95",
+      "dataset": "CCT",
+      "split": "validation",
+      "method": "High-confidence local prediction",
+      "accuracy": 0.987012987012987,
+      "macro_f1": NaN,
+      "coverage": NaN,
+      "improvement_over_baseline": 0.0453944899031604,
+      "status": "completed",
+      "improvement_reference": "validation vs test baseline; descriptive only"
+    },
+    {
+      "experiment": "Temporal majority voting",
+      "dataset": "CCT",
+      "split": "test",
+      "method": "Sequence-level majority voting",
+      "accuracy": 0.9474720945502298,
+      "macro_f1": NaN,
+      "coverage": 1.0,
+      "improvement_over_baseline": 0.0058535974404032,
+      "status": "completed",
+      "improvement_reference": null
+    },
+    {
+      "experiment": "Temporal confidence-weighted voting",
+      "dataset": "CCT",
+      "split": "test",
+      "method": "Sequence-level confidence-weighted voting",
+      "accuracy": 0.9474720945502298,
+      "macro_f1": NaN,
+      "coverage": 1.0,
+      "improvement_over_baseline": 0.0058535974404032,
+      "status": "completed",
+      "improvement_reference": null
+    },
+    {
+      "experiment": "VLM verification",
+      "dataset": "CCT",
+      "split": "validation",
+      "method": "Gemini fallback for uncertain samples",
+      "accuracy": NaN,
+      "macro_f1": NaN,
+      "coverage": NaN,
+      "improvement_over_baseline": NaN,
+      "status": "blocked_by_free_tier_api_quota",
+      "improvement_reference": null
+    }
+  ],
+  "species_metrics": [
+    {
+      "Unnamed: 0": "bos taurus",
+      "precision": 0.9325842696629212,
+      "recall": 0.9651162790697676,
+      "f1-score": 0.9485714285714286,
+      "support": 86.0
+    },
+    {
+      "Unnamed: 0": "canis familiaris",
+      "precision": 0.9252336448598132,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9209302325581395,
+      "support": 108.0
+    },
+    {
+      "Unnamed: 0": "canis latrans",
+      "precision": 0.9433497536945812,
+      "recall": 0.9387254901960784,
+      "f1-score": 0.941031941031941,
+      "support": 408.0
+    },
+    {
+      "Unnamed: 0": "didelphis virginiana",
+      "precision": 0.9487750556792872,
+      "recall": 0.9861111111111112,
+      "f1-score": 0.9670828603859252,
+      "support": 432.0
+    },
+    {
+      "Unnamed: 0": "felis catus",
+      "precision": 0.9295774647887324,
+      "recall": 0.9496402877697842,
+      "f1-score": 0.9395017793594306,
+      "support": 139.0
+    },
+    {
+      "Unnamed: 0": "lynx rufus",
+      "precision": 0.9214659685863874,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9190600522193212,
+      "support": 192.0
+    },
+    {
+      "Unnamed: 0": "procyon lotor",
+      "precision": 0.95578231292517,
+      "recall": 0.9429530201342282,
+      "f1-score": 0.9493243243243245,
+      "support": 298.0
+    },
+    {
+      "Unnamed: 0": "puma concolor",
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.5,
+      "support": 3.0
+    },
+    {
+      "Unnamed: 0": "sus scrofa",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    {
+      "Unnamed: 0": "taxidea taxus",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 3.0
+    },
+    {
+      "Unnamed: 0": "urocyon cinereoargenteus",
+      "precision": 0.9411764705882352,
+      "recall": 0.8,
+      "f1-score": 0.8648648648648649,
+      "support": 60.0
+    },
+    {
+      "Unnamed: 0": "accuracy",
+      "precision": 0.9416184971098266,
+      "recall": 0.9416184971098266,
+      "f1-score": 0.9416184971098266,
+      "support": 0.9416184971098266
+    },
+    {
+      "Unnamed: 0": "macro avg",
+      "precision": 0.7725404491622844,
+      "recall": 0.7044738959043305,
+      "f1-score": 0.7227606803013977,
+      "support": 1730.0
+    },
+    {
+      "Unnamed: 0": "weighted avg",
+      "precision": 0.9394863904381082,
+      "recall": 0.9416184971098266,
+      "f1-score": 0.9399417650281991,
+      "support": 1730.0
+    }
+  ],
+  "confusion_matrix": [
+    {
+      "Unnamed: 0": "bos taurus",
+      "bos taurus": 83,
+      "canis familiaris": 1,
+      "canis latrans": 1,
+      "didelphis virginiana": 0,
+      "felis catus": 0,
+      "lynx rufus": 0,
+      "procyon lotor": 1,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 0
+    },
+    {
+      "Unnamed: 0": "canis familiaris",
+      "bos taurus": 0,
+      "canis familiaris": 99,
+      "canis latrans": 6,
+      "didelphis virginiana": 0,
+      "felis catus": 2,
+      "lynx rufus": 0,
+      "procyon lotor": 1,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 0
+    },
+    {
+      "Unnamed: 0": "canis latrans",
+      "bos taurus": 2,
+      "canis familiaris": 2,
+      "canis latrans": 383,
+      "didelphis virginiana": 7,
+      "felis catus": 1,
+      "lynx rufus": 9,
+      "procyon lotor": 3,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 1
+    },
+    {
+      "Unnamed: 0": "didelphis virginiana",
+      "bos taurus": 0,
+      "canis familiaris": 0,
+      "canis latrans": 1,
+      "didelphis virginiana": 426,
+      "felis catus": 4,
+      "lynx rufus": 1,
+      "procyon lotor": 0,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 0
+    },
+    {
+      "Unnamed: 0": "felis catus",
+      "bos taurus": 0,
+      "canis familiaris": 1,
+      "canis latrans": 1,
+      "didelphis virginiana": 2,
+      "felis catus": 132,
+      "lynx rufus": 1,
+      "procyon lotor": 2,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 0
+    },
+    {
+      "Unnamed: 0": "lynx rufus",
+      "bos taurus": 0,
+      "canis familiaris": 1,
+      "canis latrans": 4,
+      "didelphis virginiana": 4,
+      "felis catus": 1,
+      "lynx rufus": 176,
+      "procyon lotor": 5,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 1
+    },
+    {
+      "Unnamed: 0": "procyon lotor",
+      "bos taurus": 1,
+      "canis familiaris": 1,
+      "canis latrans": 2,
+      "didelphis virginiana": 9,
+      "felis catus": 2,
+      "lynx rufus": 2,
+      "procyon lotor": 281,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 0
+    },
+    {
+      "Unnamed: 0": "puma concolor",
+      "bos taurus": 1,
+      "canis familiaris": 0,
+      "canis latrans": 0,
+      "didelphis virginiana": 0,
+      "felis catus": 0,
+      "lynx rufus": 0,
+      "procyon lotor": 0,
+      "puma concolor": 1,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 1
+    },
+    {
+      "Unnamed: 0": "sus scrofa",
+      "bos taurus": 1,
+      "canis familiaris": 0,
+      "canis latrans": 0,
+      "didelphis virginiana": 0,
+      "felis catus": 0,
+      "lynx rufus": 0,
+      "procyon lotor": 0,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 0
+    },
+    {
+      "Unnamed: 0": "taxidea taxus",
+      "bos taurus": 0,
+      "canis familiaris": 0,
+      "canis latrans": 0,
+      "didelphis virginiana": 0,
+      "felis catus": 0,
+      "lynx rufus": 2,
+      "procyon lotor": 1,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 0
+    },
+    {
+      "Unnamed: 0": "urocyon cinereoargenteus",
+      "bos taurus": 1,
+      "canis familiaris": 2,
+      "canis latrans": 8,
+      "didelphis virginiana": 1,
+      "felis catus": 0,
+      "lynx rufus": 0,
+      "procyon lotor": 0,
+      "puma concolor": 0,
+      "sus scrofa": 0,
+      "taxidea taxus": 0,
+      "urocyon cinereoargenteus": 48
+    }
+  ],
+  "species_errors": [
+    {
+      "true_species": "taxidea taxus",
+      "samples": 3,
+      "correct": 0,
+      "incorrect": 3,
+      "accuracy": 0.0
+    },
+    {
+      "true_species": "sus scrofa",
+      "samples": 1,
+      "correct": 0,
+      "incorrect": 1,
+      "accuracy": 0.0
+    },
+    {
+      "true_species": "puma concolor",
+      "samples": 3,
+      "correct": 1,
+      "incorrect": 2,
+      "accuracy": 0.3333333333333333
+    },
+    {
+      "true_species": "urocyon cinereoargenteus",
+      "samples": 60,
+      "correct": 48,
+      "incorrect": 12,
+      "accuracy": 0.8
+    },
+    {
+      "true_species": "lynx rufus",
+      "samples": 192,
+      "correct": 176,
+      "incorrect": 16,
+      "accuracy": 0.9166666666666666
+    },
+    {
+      "true_species": "canis familiaris",
+      "samples": 108,
+      "correct": 99,
+      "incorrect": 9,
+      "accuracy": 0.9166666666666666
+    },
+    {
+      "true_species": "canis latrans",
+      "samples": 408,
+      "correct": 383,
+      "incorrect": 25,
+      "accuracy": 0.9387254901960784
+    },
+    {
+      "true_species": "procyon lotor",
+      "samples": 298,
+      "correct": 281,
+      "incorrect": 17,
+      "accuracy": 0.9429530201342282
+    },
+    {
+      "true_species": "felis catus",
+      "samples": 139,
+      "correct": 132,
+      "incorrect": 7,
+      "accuracy": 0.9496402877697842
+    },
+    {
+      "true_species": "bos taurus",
+      "samples": 86,
+      "correct": 83,
+      "incorrect": 3,
+      "accuracy": 0.9651162790697676
+    },
+    {
+      "true_species": "didelphis virginiana",
+      "samples": 432,
+      "correct": 426,
+      "incorrect": 6,
+      "accuracy": 0.9861111111111112
+    }
+  ],
+  "common_confusions": [
+    {
+      "true_species": "procyon lotor",
+      "pred_species": "didelphis virginiana",
+      "errors": 9
+    },
+    {
+      "true_species": "canis latrans",
+      "pred_species": "lynx rufus",
+      "errors": 9
+    },
+    {
+      "true_species": "urocyon cinereoargenteus",
+      "pred_species": "canis latrans",
+      "errors": 8
+    },
+    {
+      "true_species": "canis latrans",
+      "pred_species": "didelphis virginiana",
+      "errors": 7
+    },
+    {
+      "true_species": "canis familiaris",
+      "pred_species": "canis latrans",
+      "errors": 6
+    },
+    {
+      "true_species": "lynx rufus",
+      "pred_species": "procyon lotor",
+      "errors": 5
+    },
+    {
+      "true_species": "didelphis virginiana",
+      "pred_species": "felis catus",
+      "errors": 4
+    },
+    {
+      "true_species": "lynx rufus",
+      "pred_species": "canis latrans",
+      "errors": 4
+    },
+    {
+      "true_species": "lynx rufus",
+      "pred_species": "didelphis virginiana",
+      "errors": 4
+    },
+    {
+      "true_species": "canis latrans",
+      "pred_species": "procyon lotor",
+      "errors": 3
+    },
+    {
+      "true_species": "procyon lotor",
+      "pred_species": "canis latrans",
+      "errors": 2
+    },
+    {
+      "true_species": "procyon lotor",
+      "pred_species": "lynx rufus",
+      "errors": 2
+    },
+    {
+      "true_species": "urocyon cinereoargenteus",
+      "pred_species": "canis familiaris",
+      "errors": 2
+    },
+    {
+      "true_species": "taxidea taxus",
+      "pred_species": "lynx rufus",
+      "errors": 2
+    },
+    {
+      "true_species": "felis catus",
+      "pred_species": "didelphis virginiana",
+      "errors": 2
+    },
+    {
+      "true_species": "canis latrans",
+      "pred_species": "bos taurus",
+      "errors": 2
+    },
+    {
+      "true_species": "canis familiaris",
+      "pred_species": "felis catus",
+      "errors": 2
+    },
+    {
+      "true_species": "canis latrans",
+      "pred_species": "canis familiaris",
+      "errors": 2
+    },
+    {
+      "true_species": "felis catus",
+      "pred_species": "procyon lotor",
+      "errors": 2
+    },
+    {
+      "true_species": "procyon lotor",
+      "pred_species": "felis catus",
+      "errors": 2
+    },
+    {
+      "true_species": "canis latrans",
+      "pred_species": "felis catus",
+      "errors": 1
+    },
+    {
+      "true_species": "bos taurus",
+      "pred_species": "canis latrans",
+      "errors": 1
+    },
+    {
+      "true_species": "bos taurus",
+      "pred_species": "canis familiaris",
+      "errors": 1
+    },
+    {
+      "true_species": "canis familiaris",
+      "pred_species": "procyon lotor",
+      "errors": 1
+    },
+    {
+      "true_species": "bos taurus",
+      "pred_species": "procyon lotor",
+      "errors": 1
+    },
+    {
+      "true_species": "felis catus",
+      "pred_species": "canis latrans",
+      "errors": 1
+    },
+    {
+      "true_species": "lynx rufus",
+      "pred_species": "felis catus",
+      "errors": 1
+    },
+    {
+      "true_species": "lynx rufus",
+      "pred_species": "canis familiaris",
+      "errors": 1
+    },
+    {
+      "true_species": "felis catus",
+      "pred_species": "lynx rufus",
+      "errors": 1
+    },
+    {
+      "true_species": "canis latrans",
+      "pred_species": "urocyon cinereoargenteus",
+      "errors": 1
+    },
+    {
+      "true_species": "didelphis virginiana",
+      "pred_species": "canis latrans",
+      "errors": 1
+    },
+    {
+      "true_species": "didelphis virginiana",
+      "pred_species": "lynx rufus",
+      "errors": 1
+    },
+    {
+      "true_species": "felis catus",
+      "pred_species": "canis familiaris",
+      "errors": 1
+    },
+    {
+      "true_species": "procyon lotor",
+      "pred_species": "canis familiaris",
+      "errors": 1
+    },
+    {
+      "true_species": "puma concolor",
+      "pred_species": "bos taurus",
+      "errors": 1
+    },
+    {
+      "true_species": "lynx rufus",
+      "pred_species": "urocyon cinereoargenteus",
+      "errors": 1
+    },
+    {
+      "true_species": "procyon lotor",
+      "pred_species": "bos taurus",
+      "errors": 1
+    },
+    {
+      "true_species": "puma concolor",
+      "pred_species": "urocyon cinereoargenteus",
+      "errors": 1
+    },
+    {
+      "true_species": "taxidea taxus",
+      "pred_species": "procyon lotor",
+      "errors": 1
+    },
+    {
+      "true_species": "sus scrofa",
+      "pred_species": "bos taurus",
+      "errors": 1
+    },
+    {
+      "true_species": "urocyon cinereoargenteus",
+      "pred_species": "bos taurus",
+      "errors": 1
+    },
+    {
+      "true_species": "urocyon cinereoargenteus",
+      "pred_species": "didelphis virginiana",
+      "errors": 1
+    }
+  ],
+  "confidence_bins": [
+    {
+      "confidence_bin": "<0.50",
+      "samples": 127,
+      "correct": 52,
+      "accuracy": 0.4094488188976378
+    },
+    {
+      "confidence_bin": "0.50-0.60",
+      "samples": 51,
+      "correct": 36,
+      "accuracy": 0.7058823529411765
+    },
+    {
+      "confidence_bin": "0.60-0.70",
+      "samples": 66,
+      "correct": 45,
+      "accuracy": 0.6818181818181818
+    },
+    {
+      "confidence_bin": "0.70-0.80",
+      "samples": 106,
+      "correct": 83,
+      "accuracy": 0.7830188679245284
+    },
+    {
+      "confidence_bin": "0.80-0.90",
+      "samples": 853,
+      "correct": 822,
+      "accuracy": 0.9636576787807736
+    },
+    {
+      "confidence_bin": "0.90-0.95",
+      "samples": 1487,
+      "correct": 1476,
+      "accuracy": 0.992602555480834
+    },
+    {
+      "confidence_bin": "0.95-1.00",
+      "samples": 77,
+      "correct": 76,
+      "accuracy": 0.987012987012987
+    }
+  ],
+  "confidence_thresholds": [
+    {
+      "threshold": 0.5,
+      "total_samples": 2767,
+      "high_conf_samples": 2640,
+      "high_conf_fraction": 0.9541019154318756,
+      "high_conf_accuracy": 0.9613636363636364,
+      "low_conf_samples": 127,
+      "low_conf_fraction": 0.0458980845681243,
+      "low_conf_accuracy": 0.4094488188976378
+    },
+    {
+      "threshold": 0.55,
+      "total_samples": 2767,
+      "high_conf_samples": 2617,
+      "high_conf_fraction": 0.945789663895916,
+      "high_conf_accuracy": 0.9648452426442492,
+      "low_conf_samples": 150,
+      "low_conf_fraction": 0.0542103361040838,
+      "low_conf_accuracy": 0.4333333333333333
+    },
+    {
+      "threshold": 0.6,
+      "total_samples": 2767,
+      "high_conf_samples": 2589,
+      "high_conf_fraction": 0.9356704011564873,
+      "high_conf_accuracy": 0.966396292004635,
+      "low_conf_samples": 178,
+      "low_conf_fraction": 0.0643295988435128,
+      "low_conf_accuracy": 0.4943820224719101
+    },
+    {
+      "threshold": 0.65,
+      "total_samples": 2767,
+      "high_conf_samples": 2553,
+      "high_conf_fraction": 0.922659920491507,
+      "high_conf_accuracy": 0.9721895808852332,
+      "low_conf_samples": 214,
+      "low_conf_fraction": 0.0773400795084929,
+      "low_conf_accuracy": 0.5046728971962616
+    },
+    {
+      "threshold": 0.7,
+      "total_samples": 2767,
+      "high_conf_samples": 2523,
+      "high_conf_fraction": 0.9118178532706904,
+      "high_conf_accuracy": 0.9738406658739596,
+      "low_conf_samples": 244,
+      "low_conf_fraction": 0.0881821467293097,
+      "low_conf_accuracy": 0.5450819672131147
+    },
+    {
+      "threshold": 0.75,
+      "total_samples": 2767,
+      "high_conf_samples": 2487,
+      "high_conf_fraction": 0.8988073726057102,
+      "high_conf_accuracy": 0.979091274628066,
+      "low_conf_samples": 280,
+      "low_conf_fraction": 0.1011926273942898,
+      "low_conf_accuracy": 0.5535714285714286
+    },
+    {
+      "threshold": 0.8,
+      "total_samples": 2767,
+      "high_conf_samples": 2417,
+      "high_conf_fraction": 0.8735092157571377,
+      "high_conf_accuracy": 0.9822093504344228,
+      "low_conf_samples": 350,
+      "low_conf_fraction": 0.1264907842428623,
+      "low_conf_accuracy": 0.6171428571428571
+    },
+    {
+      "threshold": 0.85,
+      "total_samples": 2767,
+      "high_conf_samples": 2279,
+      "high_conf_fraction": 0.8236357065413805,
+      "high_conf_accuracy": 0.9890302764370338,
+      "low_conf_samples": 488,
+      "low_conf_fraction": 0.1763642934586194,
+      "low_conf_accuracy": 0.6885245901639344
+    },
+    {
+      "threshold": 0.9,
+      "total_samples": 2767,
+      "high_conf_samples": 1564,
+      "high_conf_fraction": 0.5652331044452475,
+      "high_conf_accuracy": 0.9923273657289002,
+      "low_conf_samples": 1203,
+      "low_conf_fraction": 0.4347668955547524,
+      "low_conf_accuracy": 0.8628428927680798
+    },
+    {
+      "threshold": 0.95,
+      "total_samples": 2767,
+      "high_conf_samples": 77,
+      "high_conf_fraction": 0.0278279725334297,
+      "high_conf_accuracy": 0.987012987012987,
+      "low_conf_samples": 2690,
+      "low_conf_fraction": 0.9721720274665704,
+      "low_conf_accuracy": 0.9345724907063196
+    }
+  ],
+  "routing_thresholds": [
+    {
+      "threshold": 0.7,
+      "total_samples": 2767,
+      "local_samples": 2523,
+      "local_fraction": 0.9118178532706904,
+      "local_percentage": 91.18178532706902,
+      "routed_samples": 244,
+      "routed_fraction": 0.0881821467293097,
+      "routed_percentage": 8.818214672930972,
+      "local_accuracy": 0.9738406658739596,
+      "routed_accuracy": 0.5450819672131147,
+      "baseline_accuracy": 0.9360318033971812
+    },
+    {
+      "threshold": 0.75,
+      "total_samples": 2767,
+      "local_samples": 2487,
+      "local_fraction": 0.8988073726057102,
+      "local_percentage": 89.88073726057101,
+      "routed_samples": 280,
+      "routed_fraction": 0.1011926273942898,
+      "routed_percentage": 10.119262739428985,
+      "local_accuracy": 0.979091274628066,
+      "routed_accuracy": 0.5535714285714286,
+      "baseline_accuracy": 0.9360318033971812
+    },
+    {
+      "threshold": 0.8,
+      "total_samples": 2767,
+      "local_samples": 2417,
+      "local_fraction": 0.8735092157571377,
+      "local_percentage": 87.35092157571377,
+      "routed_samples": 350,
+      "routed_fraction": 0.1264907842428623,
+      "routed_percentage": 12.64907842428623,
+      "local_accuracy": 0.9822093504344228,
+      "routed_accuracy": 0.6171428571428571,
+      "baseline_accuracy": 0.9360318033971812
+    },
+    {
+      "threshold": 0.85,
+      "total_samples": 2767,
+      "local_samples": 2279,
+      "local_fraction": 0.8236357065413805,
+      "local_percentage": 82.36357065413806,
+      "routed_samples": 488,
+      "routed_fraction": 0.1763642934586194,
+      "routed_percentage": 17.636429345861945,
+      "local_accuracy": 0.9890302764370338,
+      "routed_accuracy": 0.6885245901639344,
+      "baseline_accuracy": 0.9360318033971812
+    },
+    {
+      "threshold": 0.9,
+      "total_samples": 2767,
+      "local_samples": 1564,
+      "local_fraction": 0.5652331044452475,
+      "local_percentage": 56.52331044452475,
+      "routed_samples": 1203,
+      "routed_fraction": 0.4347668955547524,
+      "routed_percentage": 43.47668955547525,
+      "local_accuracy": 0.9923273657289002,
+      "routed_accuracy": 0.8628428927680798,
+      "baseline_accuracy": 0.9360318033971812
+    },
+    {
+      "threshold": 0.95,
+      "total_samples": 2767,
+      "local_samples": 77,
+      "local_fraction": 0.0278279725334297,
+      "local_percentage": 2.7827972533429706,
+      "routed_samples": 2690,
+      "routed_fraction": 0.9721720274665704,
+      "routed_percentage": 97.21720274665702,
+      "local_accuracy": 0.987012987012987,
+      "routed_accuracy": 0.9345724907063196,
+      "baseline_accuracy": 0.9360318033971812
+    }
+  ],
+  "temporal_by_sequence_length": [
+    {
+      "sequence_length": 1,
+      "num_sequences": 1330,
+      "majority_accuracy": 0.943609022556391,
+      "weighted_accuracy": 0.943609022556391
+    },
+    {
+      "sequence_length": 2,
+      "num_sequences": 179,
+      "majority_accuracy": 0.9720670391061452,
+      "weighted_accuracy": 0.9720670391061452
+    },
+    {
+      "sequence_length": 3,
+      "num_sequences": 14,
+      "majority_accuracy": 1.0,
+      "weighted_accuracy": 1.0
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": "CCT dataset preparation",
+      "status": "completed"
+    },
+    {
+      "stage": "Frozen sequence split",
+      "status": "completed"
+    },
+    {
+      "stage": "MegaDetector V6",
+      "status": "completed"
+    },
+    {
+      "stage": "Species classifier",
+      "status": "completed"
+    },
+    {
+      "stage": "Baseline evaluation",
+      "status": "completed"
+    },
+    {
+      "stage": "Confidence analysis",
+      "status": "completed"
+    },
+    {
+      "stage": "Adaptive routing analysis",
+      "status": "completed"
+    },
+    {
+      "stage": "VLM verification",
+      "status": "blocked_by_free_tier_api_quota"
+    },
+    {
+      "stage": "Temporal aggregation",
+      "status": "completed"
+    },
+    {
+      "stage": "Ablation experiments",
+      "status": "completed"
+    },
+    {
+      "stage": "Final evaluation",
+      "status": "completed"
+    },
+    {
+      "stage": "Error analysis",
+      "status": "completed"
+    },
+    {
+      "stage": "CCT experiment freeze",
+      "status": "frozen"
+    }
+  ]
+}

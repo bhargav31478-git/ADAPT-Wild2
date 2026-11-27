@@ -1,0 +1,12 @@
+Unnamed: 0,bos taurus,canis familiaris,canis latrans,didelphis virginiana,felis catus,lynx rufus,procyon lotor,puma concolor,sus scrofa,taxidea taxus,urocyon cinereoargenteus
+bos taurus,83,1,1,0,0,0,1,0,0,0,0
+canis familiaris,0,99,6,0,2,0,1,0,0,0,0
+canis latrans,2,2,383,7,1,9,3,0,0,0,1
+didelphis virginiana,0,0,1,426,4,1,0,0,0,0,0
+felis catus,0,1,1,2,132,1,2,0,0,0,0
+lynx rufus,0,1,4,4,1,176,5,0,0,0,1
+procyon lotor,1,1,2,9,2,2,281,0,0,0,0
+puma concolor,1,0,0,0,0,0,0,1,0,0,1
+sus scrofa,1,0,0,0,0,0,0,0,0,0,0
+taxidea taxus,0,0,0,0,0,2,1,0,0,0,0
+urocyon cinereoargenteus,1,2,8,1,0,0,0,0,0,0,48

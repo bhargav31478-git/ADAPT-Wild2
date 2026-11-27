@@ -1,0 +1,14 @@
+{
+  "experiment": "CCT_temporal_aggregation",
+  "input": "CCT_baseline_resnet50_test_predictions.csv",
+  "methods": [
+    "majority_vote",
+    "confidence_weighted_vote"
+  ],
+  "sequence_key": "seq_id",
+  "prediction_column": "pred_species",
+  "confidence_column": "confidence",
+  "ground_truth_column": "true_species",
+  "test_set": true,
+  "seed": 20260928
+}

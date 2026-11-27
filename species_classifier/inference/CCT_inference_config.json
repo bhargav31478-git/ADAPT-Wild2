@@ -1,0 +1,12 @@
+{
+  "project": "ADAPT-Wild",
+  "dataset": "Caltech Camera Traps (CCT)",
+  "experiment": "CCT_complete_experiment",
+  "model": "ResNet-50",
+  "detector": "MegaDetector V6",
+  "routing_threshold": 0.9,
+  "num_species_classes": 11,
+  "seed": 20260928,
+  "vlm_status": "blocked_by_free_tier_api_quota",
+  "frozen_experiment_untouched": true
+}

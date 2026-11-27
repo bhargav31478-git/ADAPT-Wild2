@@ -1,0 +1,21 @@
+{
+  "experiment": "CCT_ablation",
+  "dataset": "Caltech Camera Traps",
+  "baseline_accuracy": 0.9416184971098266,
+  "baseline_macro_f1": 0.7227606803013977,
+  "temporal_majority_accuracy": 0.9474720945502298,
+  "temporal_weighted_accuracy": 0.9474720945502298,
+  "temporal_majority_improvement": 0.005853597440403258,
+  "temporal_weighted_improvement": 0.005853597440403258,
+  "vlm_status": "blocked_by_free_tier_api_quota",
+  "vlm_results_used": false,
+  "test_set_used_for_temporal": true,
+  "validation_used_for_routing_analysis": true,
+  "notes": [
+    "Baseline metrics come from the frozen CCT test evaluation.",
+    "Adaptive routing threshold analysis was performed on validation data.",
+    "Temporal aggregation was evaluated on the frozen CCT test set.",
+    "VLM results are not included because the Gemini API free tier returned HTTP 429.",
+    "No VLM performance values were fabricated or substituted."
+  ]
+}

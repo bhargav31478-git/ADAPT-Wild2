@@ -1,0 +1,19 @@
+{
+  "experiment": "CCT_baseline_resnet50",
+  "dataset": "Caltech Camera Traps",
+  "split": "test",
+  "num_test_samples": 1730,
+  "num_classes": 11,
+  "accuracy": 0.9416184971098266,
+  "macro_precision": 0.7725404491622844,
+  "macro_recall": 0.7044738959043305,
+  "macro_f1": 0.7227606803013977,
+  "weighted_precision": 0.9394863904381082,
+  "weighted_recall": 0.9416184971098266,
+  "weighted_f1": 0.9399417650281991,
+  "inference_time_sec": 462.1962368488312,
+  "average_inference_time_sec": 0.267165454825914,
+  "seed": 20260928,
+  "best_validation_accuracy": 0.9342247921937116,
+  "model_checkpoint": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/species_classifier/checkpoints/CCT_baseline_resnet50_best.pth"
+}

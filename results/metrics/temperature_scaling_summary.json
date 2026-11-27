@@ -1,0 +1,36 @@
+{
+  "experiment": "Validation-only temperature scaling",
+  "created_utc": "2026-10-10T06:58:46.502244+00:00",
+  "input_csv": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/recovered_validation_logits_v2/CCT_original_validation_logits_probabilities.csv",
+  "validation_count": 2767,
+  "num_classes": 11,
+  "fit_data": "Validation split only",
+  "test_set_accessed": false,
+  "classifier_retrained": false,
+  "temperature": 0.7324521763010854,
+  "optimization_seconds": 0.11417055130004883,
+  "metrics_before": {
+    "n": 2767,
+    "accuracy": 0.9360318033971811,
+    "nll_multiclass": 0.2865392811449638,
+    "brier_multiclass": 0.10248996520886212,
+    "ece_15_equal_width": 0.07535684034236365,
+    "mean_max_confidence": 0.8638350670498028
+  },
+  "metrics_after": {
+    "n": 2767,
+    "accuracy": 0.9360318033971811,
+    "nll_multiclass": 0.23925733378398767,
+    "brier_multiclass": 0.09784958226503011,
+    "ece_15_equal_width": 0.021718607900488122,
+    "mean_max_confidence": 0.9435306542291363
+  },
+  "class_predictions_unchanged": true,
+  "note": "Temperature was optimized on validation labels. These post-scaling validation metrics are not an unbiased final estimate of calibration generalization. Keep the frozen test set untouched for any final evaluation.",
+  "outputs": [
+    "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/temperature_scaling_validation_v1/temperature_scaling_summary.json",
+    "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/temperature_scaling_validation_v1/temperature_scaling_metrics.csv",
+    "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/temperature_scaling_validation_v1/temperature_scaling_reliability_bins.csv",
+    "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/temperature_scaling_validation_v1/temperature_scaling_validation_predictions.csv"
+  ]
+}

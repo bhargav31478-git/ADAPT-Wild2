@@ -1,0 +1,33 @@
+{
+  "num_classes": 11,
+  "class_to_id": {
+    "bos taurus": 0,
+    "canis familiaris": 1,
+    "canis latrans": 2,
+    "didelphis virginiana": 3,
+    "felis catus": 4,
+    "lynx rufus": 5,
+    "procyon lotor": 6,
+    "puma concolor": 7,
+    "sus scrofa": 8,
+    "taxidea taxus": 9,
+    "urocyon cinereoargenteus": 10
+  },
+  "id_to_class": {
+    "0": "bos taurus",
+    "1": "canis familiaris",
+    "2": "canis latrans",
+    "3": "didelphis virginiana",
+    "4": "felis catus",
+    "5": "lynx rufus",
+    "6": "procyon lotor",
+    "7": "puma concolor",
+    "8": "sus scrofa",
+    "9": "taxidea taxus",
+    "10": "urocyon cinereoargenteus"
+  },
+  "seed": 20260928,
+  "source_manifest": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/manifests/CCT_frozen_sequence_split_manifest.csv",
+  "multi_species_records_excluded": true,
+  "unlabeled_records_excluded": true
+}

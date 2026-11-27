@@ -1,0 +1,26 @@
+{
+  "experiment": "CCT_temporal_aggregation",
+  "dataset": "Caltech Camera Traps",
+  "split": "test",
+  "frame_samples": 1730,
+  "unique_sequences": 1523,
+  "frame_accuracy": 0.9416184971098266,
+  "majority_vote_accuracy": 0.9474720945502298,
+  "confidence_weighted_accuracy": 0.9474720945502298,
+  "majority_improvement_over_frame": 0.005853597440403258,
+  "weighted_improvement_over_frame": 0.005853597440403258,
+  "sequence_length_distribution": {
+    "1": 1330,
+    "2": 179,
+    "3": 14
+  },
+  "ambiguous_sequences": 0,
+  "method_notes": [
+    "Majority voting over frame-level predicted species.",
+    "Confidence-weighted voting sums frame confidence by predicted species.",
+    "Full class probability vectors were not available in the saved prediction CSV.",
+    "Therefore probability-vector temporal aggregation was not performed."
+  ],
+  "test_set_used": true,
+  "seed": 20260928
+}

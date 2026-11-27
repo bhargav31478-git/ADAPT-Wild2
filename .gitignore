@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Environments and secrets
+.env
+.venv/
+venv/
+secrets.toml
+
+# Dataset and image crops
+data/
+datasets/
+crops/
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Large model checkpoints
+*.pth
+*.ckpt
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+
+# Keep the selected YOLO weights
+!detection/yolo/yolov8n.pt

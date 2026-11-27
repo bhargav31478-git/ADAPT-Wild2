@@ -1,0 +1,71 @@
+{
+  "experiment": "ADAPT-Wild CCT temperature-scaling evaluation",
+  "test_samples": 1730,
+  "num_classes": 11,
+  "temperature": 0.7324521763010854,
+  "temperature_fitted_on": "validation set only",
+  "test_labels_used_to_fit_temperature": false,
+  "frozen_test_split_modified": false,
+  "test_metrics": {
+    "original": {
+      "accuracy": 0.9416184971098266,
+      "macro_f1": 0.7227606803013977,
+      "nll": 0.2771954988405765,
+      "multiclass_brier": 0.0957629188994663,
+      "ece_15_equal_width": 0.0825229615253315,
+      "mean_max_confidence": 0.8661620084425309
+    },
+    "temperature_scaled": {
+      "accuracy": 0.9416184971098266,
+      "macro_f1": 0.7227606803013977,
+      "nll": 0.2277303518881205,
+      "multiclass_brier": 0.0904464540518147,
+      "ece_15_equal_width": 0.0218542525321552,
+      "mean_max_confidence": 0.9471452165002722
+    }
+  },
+  "image_level_bootstrap": {
+    "nll_difference_scaled_minus_original": {
+      "observed_difference": -0.0494651469524558,
+      "ci_95_lower": -0.0587387395876287,
+      "ci_95_upper": -0.0397881322519005,
+      "replicates": 10000,
+      "seed": 20261010
+    },
+    "brier_difference_scaled_minus_original": {
+      "observed_difference": -0.0053164648476515,
+      "ci_95_lower": -0.0078078081708887,
+      "ci_95_upper": -0.0027420276227281,
+      "replicates": 10000,
+      "seed": 20261010
+    }
+  },
+  "sequence_level_bootstrap": {
+    "nll_difference_scaled_minus_original": {
+      "observed_difference": -0.0494651469524558,
+      "ci_95_lower": -0.0591767466437601,
+      "ci_95_upper": -0.0393504353368679,
+      "replicates": 10000,
+      "seed": 20261011
+    },
+    "brier_difference_scaled_minus_original": {
+      "observed_difference": -0.0053164648476515,
+      "ci_95_lower": -0.0078625780939703,
+      "ci_95_upper": -0.0026961143862853,
+      "replicates": 10000,
+      "seed": 20261011
+    }
+  },
+  "source_directories": {
+    "test_metrics": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/test_temperature_scaling_v1",
+    "image_level_bootstrap": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/test_temperature_scaling_v1/paired_bootstrap_comparison_v1",
+    "sequence_level_bootstrap": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/test_temperature_scaling_v1/sequence_bootstrap_v2"
+  },
+  "interpretation": [
+    "Accuracy and macro F1 remain unchanged under positive-temperature scaling.",
+    "NLL and multiclass Brier score improved on the frozen test set.",
+    "Image-level and sequence-level bootstrap intervals for both paired differences exclude zero.",
+    "Bootstrap intervals quantify resampling uncertainty and are not a substitute for a prespecified hypothesis test.",
+    "ECE is reported with 15 equal-width bins; reliability plots may use a different binning method."
+  ]
+}

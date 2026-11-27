@@ -1,0 +1,62 @@
+{
+  "experiment": "ADAPT-Wild",
+  "dataset": "Caltech Camera Traps (CCT)",
+  "stage": "CCT final evaluation",
+  "generated_at": "2026-09-29T13:21:05.164207",
+  "baseline": {
+    "dataset": "CCT",
+    "split": "test",
+    "samples": 1730,
+    "unique_sequences": 1523,
+    "accuracy": 0.9416184971098266,
+    "macro_precision": 0.7725404491622844,
+    "macro_recall": 0.7044738959043305,
+    "macro_f1": 0.7227606803013977,
+    "weighted_precision": 0.9394863904381082,
+    "weighted_recall": 0.9416184971098266,
+    "weighted_f1": 0.9399417650281991,
+    "evaluation_type": "frozen_test_evaluation",
+    "seed": 20260928
+  },
+  "temporal_aggregation": {
+    "frame_level_accuracy": 0.9416184971098266,
+    "majority_accuracy": null,
+    "confidence_weighted_accuracy": 0.9474720945502298,
+    "majority_improvement": null,
+    "weighted_improvement": 0.005853597440403258
+  },
+  "confidence_analysis": {
+    "experiment": "CCT_baseline_resnet50",
+    "analysis": "confidence_uncertainty",
+    "split": "validation",
+    "samples": 2767,
+    "validation_accuracy": 0.9360318033971811,
+    "mean_confidence": 0.8638350684310194,
+    "median_confidence": 0.9046330451965332,
+    "std_confidence": 0.1236102364702647,
+    "min_confidence": 0.25330081582069397,
+    "max_confidence": 0.9875604510307312,
+    "thresholds_evaluated": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "seed": 20260928
+  },
+  "vlm": {
+    "status": "blocked_by_free_tier_api_quota",
+    "results_used": false
+  },
+  "reproducibility": {
+    "seed": 20260928,
+    "test_split": "frozen_sequence_split",
+    "test_predictions": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/species_classifier/predictions/CCT_baseline_resnet50_test_predictions.csv"
+  }
+}

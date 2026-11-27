@@ -1,0 +1,19 @@
+{
+  "experiment": "CCT sequence-level paired bootstrap for AURC",
+  "test_images": 1730,
+  "unique_sequences": 1523,
+  "bootstrap_replicates_requested": 2000,
+  "bootstrap_replicates_valid": 2000,
+  "random_seed": 20261012,
+  "aurc_original": 0.010218460111941781,
+  "aurc_temperature_scaled": 0.009124447738339696,
+  "aurc_difference_scaled_minus_original": -0.0010940123736020851,
+  "bootstrap_95_percentile_ci": [
+    -0.0022296456027596705,
+    -0.00027217998836280674
+  ],
+  "lower_aurc_is_better": true,
+  "test_split_modified": false,
+  "model_retrained": false,
+  "interpretation": "The interval describes sequence-resampling uncertainty for the observed AURC difference; it is not a guarantee of cross-dataset generalization."
+}

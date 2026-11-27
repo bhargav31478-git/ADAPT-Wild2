@@ -1,0 +1,22 @@
+{
+  "experiment": "CCT_baseline_species_classifier",
+  "dataset": "Caltech Camera Traps",
+  "num_classes": 11,
+  "train_samples": 12909,
+  "val_samples": 2767,
+  "test_samples": 1730,
+  "architecture": "ResNet50",
+  "pretrained_weights": "ImageNet-1K V2",
+  "input_size": 224,
+  "batch_size": 32,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "loss": "CrossEntropyLoss",
+  "label_smoothing": 0.1,
+  "scheduler": "CosineAnnealingLR",
+  "epochs": 20,
+  "seed": 20260928,
+  "split": "frozen sequence-level train/val/test",
+  "device": "Tesla T4"
+}

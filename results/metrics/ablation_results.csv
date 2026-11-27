@@ -1,0 +1,11 @@
+experiment,dataset,split,method,accuracy,macro_f1,coverage,improvement_over_baseline,status,improvement_reference
+Baseline ResNet-50,CCT,test,Frame-level local classification,0.9416184971098266,0.7227606803013977,1.0,0.0,completed,
+Adaptive routing @ 0.70,CCT,validation,High-confidence local prediction,0.9738406658739596,,,0.032222168764132975,completed,validation vs test baseline; descriptive only
+Adaptive routing @ 0.75,CCT,validation,High-confidence local prediction,0.979091274628066,,,0.03747277751823941,completed,validation vs test baseline; descriptive only
+Adaptive routing @ 0.80,CCT,validation,High-confidence local prediction,0.9822093504344228,,,0.04059085332459622,completed,validation vs test baseline; descriptive only
+Adaptive routing @ 0.85,CCT,validation,High-confidence local prediction,0.9890302764370338,,,0.04741177932720719,completed,validation vs test baseline; descriptive only
+Adaptive routing @ 0.90,CCT,validation,High-confidence local prediction,0.9923273657289002,,,0.050708868619073644,completed,validation vs test baseline; descriptive only
+Adaptive routing @ 0.95,CCT,validation,High-confidence local prediction,0.987012987012987,,,0.04539448990316042,completed,validation vs test baseline; descriptive only
+Temporal majority voting,CCT,test,Sequence-level majority voting,0.9474720945502298,,1.0,0.005853597440403258,completed,
+Temporal confidence-weighted voting,CCT,test,Sequence-level confidence-weighted voting,0.9474720945502298,,1.0,0.005853597440403258,completed,
+VLM verification,CCT,validation,Gemini fallback for uncertain samples,,,,,blocked_by_free_tier_api_quota,

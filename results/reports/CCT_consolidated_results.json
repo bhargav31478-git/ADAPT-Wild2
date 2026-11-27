@@ -1,0 +1,20 @@
+{
+  "project": "ADAPT-Wild",
+  "dataset": "Caltech Camera Traps",
+  "status": "CCT baseline frozen; manuscript preparation",
+  "test_samples": 1730,
+  "num_classes": 11,
+  "accuracy": 0.9416184971098266,
+  "macro_f1": 0.7227606803013977,
+  "weighted_f1": 0.9399417650281991,
+  "seed": 20260928,
+  "temporal_result_needs_source_verification": true,
+  "vlm_results_used": false,
+  "source_files": {
+    "freeze_record": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/final_results/CCT_EXPERIMENT_FREEZE/CCT_FREEZE_RECORD.json",
+    "baseline_metrics": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/final_results/CCT_EXPERIMENT_FREEZE/evaluation/metrics/CCT_baseline_resnet50_test_metrics.json",
+    "calibration_report": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/test_temperature_scaling_v1/final_calibration_report_v1/final_calibration_report.md",
+    "selective_prediction_report": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/selective_prediction_v1/final_selective_prediction_report.md",
+    "classwise_metrics": "/content/drive/MyDrive/ADAPT-Wild/experiments/CCT_complete_experiment/calibration/classwise_error_analysis_v1/per_species_metrics.csv"
+  }
+}
